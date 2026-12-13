@@ -1,3 +1,7 @@
+<?php
+//menyertakan code dari file koneksi
+include "koneksi.php";
+?>
 <!doctype html>
 <html lang="id">
   <head>
@@ -212,104 +216,43 @@
         <div class="container">
           <h1 class="fw-bold display-4 pb-3">Jurnal</h1>
           <p class="text-body-secondary mb-5">
-            Lima hari catatan, masing-masing dengan suasana dan cerita yang berbeda.
+            Catatan harian, masing-masing dengan suasana dan cerita yang berbeda.
           </p>
 
           <div class="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
-            <div class="col">
-              <article class="card h-100 shadow-sm border-0">
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPyRtoiZ3pj9ygO_EHl0Iz2gVe7M2Bk9Gm5XM9MAveYQ&s=10"
-                  class="card-img-top"
-                  alt="Ilustrasi hari Senin"
-                />
-                <div class="card-body">
-                  <h5 class="card-title fw-bold">Eksplorasi Prototipe di Figma</h5>
-                  <p class="card-text">
-                    Memulai minggu dengan merancang tata letak antarmuka aplikasi. Fokus membuat desain mobile-first yang estetik dan memikirkan alur pengguna, rasanya sangat memuaskan melihat prototipe mulai terbentuk.
-                  </p>
-                </div>
-                <div class="card-footer bg-transparent border-0 pb-3">
-                  <small class="text-body-secondary">Senin, 12 Oktober 2026</small>
-                </div>
-              </article>
-            </div>
+            <?php
+            //baca data article dari database, yang terbaru di urutan pertama
+            $sql = "SELECT * FROM article ORDER BY tanggal DESC";
+            $hasil = $conn->query($sql);
 
+            //ulangi satu card untuk setiap baris data article
+            while ($row = $hasil->fetch_assoc()) {
+            ?>
+            <!-- col begin -->
             <div class="col">
               <article class="card h-100 shadow-sm border-0">
+                <?php if (!empty($row['gambar'])) { //gambar boleh kosong ?>
                 <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPg-mjnz9On7yG_YLZtR8_sMk01g99lF6x5UgRdUBRLw&s=10"
+                  src="img/<?= htmlspecialchars($row['gambar']) ?>"
                   class="card-img-top"
-                  alt="Ilustrasi hari Selasa"
+                  alt="<?= htmlspecialchars($row['judul']) ?>"
                 />
+                <?php } ?>
                 <div class="card-body">
-                  <h5 class="card-title fw-bold">Tenggelam dalam Baris Kode CSS</h5>
+                  <h5 class="card-title fw-bold"><?= htmlspecialchars($row['judul']) ?></h5>
                   <p class="card-text">
-                    Hari ini fokus bereksperimen dengan Flexbox dan media query untuk web development. Menyadari bahwa desain mobile-first itu bukan sekadar teori, dan akhirnya halaman web lokal bisa terlihat rapi di berbagai ukuran layar.
+                    <?= htmlspecialchars($row['isi']) ?>
                   </p>
                 </div>
                 <div class="card-footer bg-transparent border-0 pb-3">
-                  <small class="text-body-secondary">Selasa, 13 Oktober 2026</small>
+                  <small class="text-body-secondary"><?= htmlspecialchars($row['tanggal']) ?></small>
                 </div>
               </article>
             </div>
-
-            <div class="col">
-              <article class="card h-100 shadow-sm border-0">
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUoVPinkW3xfQ7HLMlGNav7EiZVjQibGWbKjIoS1gwsQ&s=10"
-                  class="card-img-top"
-                  alt="Ilustrasi hari Rabu"
-                />
-                <div class="card-body">
-                  <h5 class="card-title fw-bold">Mencari Inspirasi Estetik</h5>
-                  <p class="card-text">
-                    Sengaja meluangkan waktu sore untuk scrolling galeri desain, mengumpulkan referensi warna, dan merangkai ide konsep visual baru menggunakan Alight Motion untuk latihan video editing yang kreatif.
-                  </p>
-                </div>
-                <div class="card-footer bg-transparent border-0 pb-3">
-                  <small class="text-body-secondary">Rabu, 14 Oktober 2026</small>
-                </div>
-              </article>
-            </div>
-
-            <div class="col">
-              <article class="card h-100 shadow-sm border-0">
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTxUn9fw7o4tSYfDPRL6ABGZL5dfEFxwJiOCmps-Bnhg&s=10"
-                  class="card-img-top"
-                  alt="Ilustrasi hari Kamis"
-                />
-                <div class="card-body">
-                  <h5 class="card-title fw-bold">Mengulik Fitur Baru dan Portofolio</h5>
-                  <p class="card-text">
-                    Mulai merapikan aset-aset desain dari proyek sebelumnya ke dalam satu wadah portofolio. Senang rasanya bisa melihat perkembangan skill UI/UX yang semakin matang dari waktu ke waktu.
-                  </p>
-                </div>
-                <div class="card-footer bg-transparent border-0 pb-3">
-                  <small class="text-body-secondary">Kamis, 15 Oktober 2026</small>
-                </div>
-              </article>
-            </div>
-
-            <div class="col">
-              <article class="card h-100 shadow-sm border-0">
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-CXu_ee0ur6uivlJ6LCDmhcnvCCSBN_1_A6W6XF7r2w&s=10"
-                  class="card-img-top"
-                  alt="Ilustrasi hari Jumat"
-                />
-                <div class="card-body">
-                  <h5 class="card-title fw-bold">Refleksi dan Akhir Pekan yang Tenang</h5>
-                  <p class="card-text">
-                    Menutup minggu kuliah dengan mengecek daftar tugas yang sudah tuntas. Menikmati malam Jumat dengan santai, memutar lagu favorit, dan bersiap menyambut akhir pekan tanpa beban deadline.
-                  </p>
-                </div>
-                <div class="card-footer bg-transparent border-0 pb-3">
-                  <small class="text-body-secondary">Jumat, 16 Oktober 2026</small>
-                </div>
-              </article>
-            </div>
+            <!-- col end -->
+            <?php
+            }
+            ?>
           </div>
         </div>
       </section>

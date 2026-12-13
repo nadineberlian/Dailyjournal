@@ -1,3 +1,57 @@
+<?php
+//memulai session (harus paling atas, sebelum ada output apa pun)
+session_start();
+
+//menyertakan code dari file koneksi
+include "koneksi.php";
+
+//jika sudah login, langsung alihkan ke halaman admin
+if (isset($_SESSION['username'])) {
+    header("location:admin.php");
+    exit;
+}
+
+//pesan error untuk ditampilkan di bawah form
+$pesan = "";
+
+//check apakah ada request dengan method POST yang dilakukan
+//(diproses di atas sebelum HTML, supaya header() redirect bisa berjalan)
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $userInput = $_POST['user'] ?? '';
+    $passInput = $_POST['pass'] ?? '';
+
+    $username = $userInput;
+    $password = md5($passInput); //md5 supaya sama dengan password yang tersimpan di database
+
+    //prepared statement
+    $stmt = $conn->prepare("SELECT *
+                            FROM user
+                            WHERE username=? AND password=?");
+
+    //parameter binding
+    $stmt->bind_param("ss", $username, $password); //username string dan password string
+
+    //database executes the statement
+    $stmt->execute();
+
+    //menampung hasil eksekusi
+    $hasil = $stmt->get_result();
+
+    //mengambil baris dari hasil sebagai array asosiatif
+    $row = $hasil->fetch_array(MYSQLI_ASSOC);
+
+    //check apakah ada baris hasil data user yang cocok
+    if (!empty($row)) {
+        //jika data ada (berhasil), simpan username ke session lalu alihkan ke halaman admin
+        $_SESSION['username'] = $row['username'];
+        header("location:admin.php");
+        exit;
+    } else {
+        //jika data tidak ada (gagal), tetap di halaman login
+        $pesan = "Username dan Password Salah";
+    }
+}
+?>
 <!doctype html>
 <html lang="id">
   <head>
@@ -52,29 +106,9 @@
                 </div>
               </form>
 
-              <?php
-              //set variable username dan password dummy
-              $username = "admin";
-              $password = "123456";
-
-              //check apakah ada request dengan method POST yang dilakukan
-              if ($_SERVER["REQUEST_METHOD"] == "POST") {
-                  //tampilkan isi dari variable array POST menggunakan perulangan
-                  foreach ($_POST as $key => $val) {
-                      echo htmlspecialchars($key) . " : " . htmlspecialchars($val) . "<br>";
-                  }
-
-                  $user = $_POST['user'] ?? '';
-                  $pass = $_POST['pass'] ?? '';
-
-                  //check apakah username dan password yang di POST sama dengan data dummy
-                  if ($user == $username AND $pass == $password) {
-                      echo '<div class="alert alert-success mt-3 mb-0">Username dan Password Benar</div>';
-                  } else {
-                      echo '<div class="alert alert-danger mt-3 mb-0">Username dan Password Salah</div>';
-                  }
-              }
-              ?>
+              <?php if ($pesan != "") { ?>
+                <div class="alert alert-danger mt-3 mb-0"><?= htmlspecialchars($pesan) ?></div>
+              <?php } ?>
             </div>
           </div>
         </div>
