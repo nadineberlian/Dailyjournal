@@ -517,7 +517,7 @@ include "koneksi.php";
                   </div>
                   <div class="row py-2">
                     <div class="col-5 fw-bold text-start">NIM</div>
-                    <div class="col-7 text-start">A11.2024.16285</div>
+                    <div class="col-7 text-start">A11.2025.16285</div>
                   </div>
                   <div class="row py-2">
                     <div class="col-5 fw-bold text-start">Program Studi</div>
