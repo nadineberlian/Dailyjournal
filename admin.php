@@ -29,6 +29,7 @@ if (!in_array($page, $daftarPage, true)) {
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f8d7da'/%3E%3Cpath d='M18 13h24a5 5 0 0 1 5 5v32H22a5 5 0 0 1-5-5V14a1 1 0 0 1 1-1Z' fill='%23fff' stroke='%23842029' stroke-width='3'/%3E%3Cpath d='M24 23h16M24 31h16M24 39h11' stroke='%23842029' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"
     />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
